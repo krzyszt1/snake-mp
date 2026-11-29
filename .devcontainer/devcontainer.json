@@ -1,0 +1,42 @@
+{
+  "name": "Snake multi player",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+
+  "runArgs": [
+    "--network=strata_default"
+  ],
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "saoudrizwan.claude-dev",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ],
+      "settings": {
+        "cline.preferredLanguage": "Polish",
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "[python]": {
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true
+        }
+      }
+    }
+  },
+
+  "mounts": [
+    "source=cline-config-${devcontainerId},target=/home/vscode/.cline,type=volume",
+    "source=vscode-server-data-${devcontainerId},target=/home/vscode/.vscode-server/data,type=volume"
+  ],
+
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.cline /home/vscode/.vscode-server/data && pip install --user --upgrade pip && [ -f requirements.txt ] && pip install --user -r requirements.txt || true",
+
+  "remoteUser": "vscode"
+}
